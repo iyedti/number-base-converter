@@ -1,0 +1,208 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Base Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+
+        <section class="lesson">
+
+           <div class="lesson-header">
+    <h1>Learn Number Systems</h1>
+
+    <a href="#converter" class="start-button">
+        Start Number Base Converter
+    </a>
+</div>
+
+            <p>
+                Before using the converter, let's learn how
+                number systems work and how to convert between them.
+            </p>
+
+            <h2>1. What Are Number Systems?</h2>
+
+            <p>
+                A number system is a way to represent numbers.
+                Each system uses a different base.
+            </p>
+
+            <ul>
+                <li><strong>Decimal (Base 10):</strong> Uses digits from 0 to 9.</li>
+                <li><strong>Binary (Base 2):</strong> Uses 0 and 1.</li>
+                <li><strong>Octal (Base 8):</strong> Uses digits from 0 to 7.</li>
+                <li><strong>Hexadecimal (Base 16):</strong> Uses 0 to 9 and A to F.</li>
+            </ul>
+
+
+            <h2>2. Converting Any Base to Decimal</h2>
+
+            <p>
+                To convert a number to decimal, multiply each digit
+                by the base raised to its position.
+                Start counting positions from zero on the right.
+            </p>
+
+            <div class="example">
+                <p><strong>Example: Convert 1011 (Binary) to Decimal</strong></p>
+
+                <p>
+                    1 × 2³ + 0 × 2² + 1 × 2¹ + 1 × 2⁰
+                </p>
+
+                <p>
+                    = 8 + 0 + 2 + 1
+                </p>
+
+                <p><strong>Result = 11 (Decimal)</strong></p>
+            </div>
+
+
+            <h2>3. Converting Decimal to Another Base</h2>
+
+            <p>
+                To convert decimal to another base, divide the number
+                repeatedly by the new base and write down the remainders.
+                Read the remainders from bottom to top.
+            </p>
+
+            <div class="example">
+                <p><strong>Example: Convert 13 (Decimal) to Binary</strong></p>
+
+                <table>
+                    <tr>
+                        <th>Division</th>
+                        <th>Quotient</th>
+                        <th>Remainder</th>
+                    </tr>
+
+                    <tr>
+                        <td>13 ÷ 2</td>
+                        <td>6</td>
+                        <td>1</td>
+                    </tr>
+
+                    <tr>
+                        <td>6 ÷ 2</td>
+                        <td>3</td>
+                        <td>0</td>
+                    </tr>
+
+                    <tr>
+                        <td>3 ÷ 2</td>
+                        <td>1</td>
+                        <td>1</td>
+                    </tr>
+
+                    <tr>
+                        <td>1 ÷ 2</td>
+                        <td>0</td>
+                        <td>1</td>
+                    </tr>
+                </table>
+
+                <p><strong>Read from bottom to top:</strong></p>
+                <p><strong>13 = 1101 (Binary)</strong></p>
+            </div>
+
+
+            <h2>4. Binary to Octal</h2>
+
+            <p>
+                Every 3 binary digits represent one octal digit.
+                Group the binary digits into groups of three,
+                starting from the right.
+            </p>
+
+            <div class="example">
+                <p><strong>Example:</strong></p>
+
+                <p>110101 → 110 | 101</p>
+
+                <p>110 = 6 and 101 = 5</p>
+
+                <p><strong>Result = 65 (Octal)</strong></p>
+            </div>
+
+
+            <h2>5. Binary to Hexadecimal</h2>
+
+            <p>
+                Every 4 binary digits represent one hexadecimal digit.
+                Group the binary digits into groups of four,
+                starting from the right.
+            </p>
+
+            <div class="example">
+                <p><strong>Example:</strong></p>
+
+                <p>10101111 → 1010 | 1111</p>
+
+                <p>1010 = A and 1111 = F</p>
+
+                <p><strong>Result = AF (Hexadecimal)</strong></p>
+            </div>
+
+
+            <p>
+                <strong>Remember:</strong>
+                A = 10, B = 11, C = 12, D = 13,
+                E = 14 and F = 15.
+            </p>
+
+            
+
+        </section>
+
+
+
+        <section id="converter">
+
+            <h1>Number Base Converter</h1>
+
+            <label for="number-input">Enter a number:</label>
+
+            <input type="text" id="number-input"
+                   placeholder="Enter a number">
+
+            <label for="from-base">Choose the input base:</label>
+
+            <select id="from-base">
+                <option value="10">Decimal (Base 10)</option>
+                <option value="2">Binary (Base 2)</option>
+                <option value="8">Octal (Base 8)</option>
+                <option value="16">Hexadecimal (Base 16)</option>
+            </select>
+
+            <p id="error-msg"></p>
+
+            <h2>Results</h2>
+
+            <p>Decimal: <span id="res-10">0</span></p>
+            <p>Binary: <span id="res-2">0</span></p>
+            <p>Octal: <span id="res-8">0</span></p>
+            <p>Hexadecimal: <span id="res-16">0</span></p>
+
+            <h2>Conversion Steps</h2>
+
+            <div id="steps-output">
+                Enter a number to see the steps.
+            </div>
+
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
